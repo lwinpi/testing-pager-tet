@@ -1,0 +1,44 @@
+name: VoiceIPPhone
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  MARKETING_VERSION: "0.1.0"
+  CURRENT_PROJECT_VERSION: "1"
+packages:
+  TwilioVoice:
+    url: https://github.com/twilio/twilio-voice-ios
+    exactVersion: 6.13.6
+targets:
+  VoiceIPPhone:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: App/Sources/App
+    dependencies:
+      - package: TwilioVoice
+        product: TwilioVoice
+    info:
+      path: App/Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName: "VoicePhone"
+        NSMicrophoneUsageDescription: "This app needs microphone access to make and receive calls."
+        UIBackgroundModes:
+          - voip
+          - audio
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: App/Sources/App/VoiceIPPhone.entitlements
+      properties:
+        com.apple.developer.pushkit.unrestricted-voip: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.voipphone
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""

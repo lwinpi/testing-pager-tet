@@ -1,0 +1,16 @@
+# Node
+server/node_modules/
+server/.env
+npm-debug.log*
+
+# Xcode
+ios/build/
+ios/VoiceIPPhone.xcodeproj/
+ios/*.xcuserdatad/
+ios/**/xcuserdata/
+ios/.swiftpm/
+ios/DerivedData/
+*.xcuserstate
+
+# macOS
+.DS_Store
